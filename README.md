@@ -151,13 +151,15 @@ sudo ./install.sh fireflies     # install, make it the default, rebuild the init
 ```
 
 `install.sh` copies the theme to `/usr/share/plymouth/themes/<name>`, makes
-it the default with `plymouth-set-default-theme` and rebuilds the initramfs
+it the default with `plymouth-set-default-theme` (on Ubuntu, which does not
+ship that command, with `update-alternatives`) and rebuilds the initramfs
 with `limine-mkinitcpio`, `mkinitcpio -P` or `update-initramfs -u`, whichever
 it finds; with dracut it leaves the rebuild to you. The theme has to be in the
 initramfs, or the passphrase prompt comes up as text. `--no-rebuild` skips the
 rebuild, and `sudo ./install.sh --use <name>` switches to any installed theme.
 To remove a theme, switch to another one and delete its folder under
-`/usr/share/plymouth/themes`.
+`/usr/share/plymouth/themes`; on Ubuntu, before deleting it, also run
+`sudo update-alternatives --remove default.plymouth /usr/share/plymouth/themes/<name>/<name>.plymouth`.
 
 What a splash needs besides the theme:
 
@@ -240,8 +242,9 @@ The build needs Latin Modern Mono and Latin Modern Sans Bold (Arch:
 `otf-latin-modern`, Debian/Ubuntu: `fonts-lmodern`; or point `LMMONO` and
 `LMSANSBOLD` at `lmmono10-regular.otf` and `lmsans10-bold.otf`). It is
 deterministic: with the Pillow version from `requirements.txt` it reproduces
-`themes/` byte for byte, which CI checks. Other Pillow versions give the same
-themes with slightly different PNG files.
+`themes/` byte for byte on CI's machines, which CI checks. Other Pillow versions,
+and on some processors the same one, compress the PNG files differently; the
+scripts and the pixels stay the same.
 
 ## Testing
 

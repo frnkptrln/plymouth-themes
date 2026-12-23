@@ -24,6 +24,23 @@ say()  { printf '%s\n' "$*"; }
 ok()   { printf '  ok  %s\n' "$*"; }
 warn() { printf '  !!  %s\n' "$*"; }
 
+# Ubuntu ships plymouth without plymouth-set-default-theme; there the default
+# theme is the alternative default.plymouth, which its initramfs hook reads.
+if ! command -v plymouth-set-default-theme >/dev/null 2>&1 &&
+   command -v update-alternatives >/dev/null 2>&1; then
+  plymouth-set-default-theme() {   # like the original: [theme], or print the current one
+    local link=/usr/share/plymouth/themes/default.plymouth f
+    if [ $# -eq 0 ]; then
+      [ -e "$link" ] || return 1
+      basename "$(readlink -f "$link")" .plymouth
+    else
+      f="/usr/share/plymouth/themes/$1/$1.plymouth"
+      update-alternatives --quiet --install "$link" default.plymouth "$f" 10 &&
+        update-alternatives --quiet --set default.plymouth "$f"
+    fi
+  }
+fi
+
 check() {
   say "== Check"
   if command -v plymouthd >/dev/null 2>&1; then
