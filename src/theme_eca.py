@@ -75,6 +75,7 @@ fun prng() {
     global.PS = (PS * 16807) %% 2147483647;
     return PS / 2147483647;
 }
+prng();   # discard the first number: from a seed this small it is always below 0.52
 HEX = "0123456789abcdef";
 fun hex4(n) {
     local.s = "";
