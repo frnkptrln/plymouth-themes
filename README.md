@@ -67,8 +67,10 @@ At power-off the picture collapses like on an old tube.
 
 **trisolaris.** Three suns in a live three-body simulation. Every boot starts
 on a known periodic orbit (figure-eight, butterfly, moth, yin-yang, goggles,
-dragonfly); rounding errors soon tip it into chaos. A keystroke nudges a sun, a
-wrong passphrase all three. When a sun is flung out, the era ends and a new one
+dragonfly). The figure-eight is stable and holds until it is disturbed; the
+others pass so close to each other that the softened gravity and the coarse
+steps of a boot screen throw them off before the first round is complete, and
+chaos follows. A keystroke nudges a sun, a wrong passphrase all three. When a sun is flung out, the era ends and a new one
 begins. At power-off gravity fades away.
 
 **fireflies.** A swarm of fireflies as coupled oscillators (the Kuramoto
