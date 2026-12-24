@@ -67,11 +67,12 @@ At power-off the picture collapses like on an old tube.
 
 **trisolaris.** Three suns in a live three-body simulation. Every boot starts
 on a known periodic orbit (figure-eight, butterfly, moth, yin-yang, goggles,
-dragonfly). The figure-eight is stable and holds until it is disturbed; the
-others pass so close to each other that the softened gravity and the coarse
-steps of a boot screen throw them off before the first round is complete, and
-chaos follows. A keystroke nudges a sun, a wrong passphrase all three. When a sun is flung out, the era ends and a new one
-begins. At power-off gravity fades away.
+dragonfly). The figure-eight is stable and holds until it is disturbed. On the
+others the suns pass so close to each other that the softened gravity and the
+coarse steps of a boot screen throw them off before the first round is
+complete, and chaos follows. A keystroke nudges a sun, a wrong passphrase all
+three. When a sun is flung out, the era ends and a new one begins. At
+power-off gravity fades away.
 
 **fireflies.** A swarm of fireflies as coupled oscillators (the Kuramoto
 model). The coupling grows during boot, so you watch them go from twinkling at
@@ -243,10 +244,11 @@ python3 src/build.py --list
 The build needs Latin Modern Mono and Latin Modern Sans Bold (Arch:
 `otf-latin-modern`, Debian/Ubuntu: `fonts-lmodern`; or point `LMMONO` and
 `LMSANSBOLD` at `lmmono10-regular.otf` and `lmsans10-bold.otf`). It is
-deterministic: with the Pillow version from `requirements.txt` it reproduces
-`themes/` byte for byte on CI's machines, which CI checks. Other Pillow versions,
-and on some processors the same one, compress the PNG files differently; the
-scripts and the pixels stay the same.
+deterministic: with the Pillow version from `requirements.txt` and the zlib of
+Ubuntu 24.04 it reproduces `themes/` byte for byte, which CI checks. Pillow
+compresses the PNG files with the zlib it finds on the system, and another one
+(zlib-ng, say) packs the same pixels into different bytes. Another Pillow
+version can change single cells in readback's letters.
 
 ## Testing
 
