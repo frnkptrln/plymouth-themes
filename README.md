@@ -67,9 +67,12 @@ At power-off the picture collapses like on an old tube.
 
 **trisolaris.** Three suns in a live three-body simulation. Every boot starts
 on a known periodic orbit (figure-eight, butterfly, moth, yin-yang, goggles,
-dragonfly); rounding errors soon tip it into chaos. A keystroke nudges a sun, a
-wrong passphrase all three. When a sun is flung out, the era ends and a new one
-begins. At power-off gravity fades away.
+dragonfly). The figure-eight is stable and holds until it is disturbed. On the
+others the suns pass so close to each other that the softened gravity and the
+coarse steps of a boot screen throw them off before the first round is
+complete, and chaos follows. A keystroke nudges a sun, a wrong passphrase all
+three. When a sun is flung out, the era ends and a new one begins. At
+power-off gravity fades away.
 
 **fireflies.** A swarm of fireflies as coupled oscillators (the Kuramoto
 model). The coupling grows during boot, so you watch them go from twinkling at
@@ -151,13 +154,15 @@ sudo ./install.sh fireflies     # install, make it the default, rebuild the init
 ```
 
 `install.sh` copies the theme to `/usr/share/plymouth/themes/<name>`, makes
-it the default with `plymouth-set-default-theme` and rebuilds the initramfs
+it the default with `plymouth-set-default-theme` (on Ubuntu, which does not
+ship that command, with `update-alternatives`) and rebuilds the initramfs
 with `limine-mkinitcpio`, `mkinitcpio -P` or `update-initramfs -u`, whichever
 it finds; with dracut it leaves the rebuild to you. The theme has to be in the
 initramfs, or the passphrase prompt comes up as text. `--no-rebuild` skips the
 rebuild, and `sudo ./install.sh --use <name>` switches to any installed theme.
 To remove a theme, switch to another one and delete its folder under
-`/usr/share/plymouth/themes`.
+`/usr/share/plymouth/themes`; on Ubuntu, before deleting it, also run
+`sudo update-alternatives --remove default.plymouth /usr/share/plymouth/themes/<name>/<name>.plymouth`.
 
 What a splash needs besides the theme:
 
@@ -239,9 +244,11 @@ python3 src/build.py --list
 The build needs Latin Modern Mono and Latin Modern Sans Bold (Arch:
 `otf-latin-modern`, Debian/Ubuntu: `fonts-lmodern`; or point `LMMONO` and
 `LMSANSBOLD` at `lmmono10-regular.otf` and `lmsans10-bold.otf`). It is
-deterministic: with the Pillow version from `requirements.txt` it reproduces
-`themes/` byte for byte, which CI checks. Other Pillow versions give the same
-themes with slightly different PNG files.
+deterministic: with the Pillow version from `requirements.txt` and the zlib of
+Ubuntu 24.04 it reproduces `themes/` byte for byte, which CI checks. Pillow
+compresses the PNG files with the zlib it finds on the system, and another one
+(zlib-ng, say) packs the same pixels into different bytes. Another Pillow
+version can change single cells in readback's letters.
 
 ## Testing
 
