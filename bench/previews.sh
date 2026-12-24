@@ -17,7 +17,7 @@ declare -A WIDTH=(
   [oscilloscope]=480 [hilbert]=440 [sandpile]=460
   [eca]=480 [waterfall]=480
 )
-declare -A COLOURS=([oscilloscope]=48 [readback]=64)
+declare -A COLOURS=([oscilloscope]=48 [readback]=64 [eca]=40)
 declare -A START=([readback]=1.0)
 declare -A LENGTH=([readback]=19.5)
 
