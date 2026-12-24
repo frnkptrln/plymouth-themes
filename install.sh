@@ -35,8 +35,11 @@ if ! command -v plymouth-set-default-theme >/dev/null 2>&1 &&
       basename "$(readlink -f "$link")" .plymouth
     else
       f="/usr/share/plymouth/themes/$1/$1.plymouth"
-      update-alternatives --quiet --install "$link" default.plymouth "$f" 10 &&
-        update-alternatives --quiet --set default.plymouth "$f"
+      # set first: --install would overwrite what the theme's own package registered
+      update-alternatives --quiet --set default.plymouth "$f" 2>/dev/null || {
+        update-alternatives --quiet --install "$link" default.plymouth "$f" 10 &&
+          update-alternatives --quiet --set default.plymouth "$f"
+      }
     fi
   }
 fi
